@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "冻结稿允许整数 N，Lean 取自然数门槛。把任一整数门槛抬到它与 3 的较大者即可转为自然数，反向直接把自然数门槛视作整数。",
+      "clause": "absolute-constant-and-threshold",
+      "conclusion": "目标要求存在一组全局见证 C 和 N，使任意至少达到门槛的点数都拥有满足全部重数上界的设计。",
+      "definitions": "原刊写的是 absolute constant。冻结稿写成正实数 C，Lean 用实数类型和 0 < C 表示。N 是表达充分大时使用的统一门槛。",
+      "dependencies": "对应关系用到整数与自然数的比较以及重数非负性。C 和 N 的存在由目标断言，原刊下界定理用于解释尺度。",
+      "hypotheses": "统一常数要求为正。对任何正点数，非负的块数若严格小于 C 乘平方根，已经迫使 C 为正，因此明写正性保留了原问。",
+      "nonvacuity": "对任意有限门槛 N，总有无穷多个自然数达到门槛。选大门槛可以排除有限个小例，却仍须为其余每个点数给出设计。",
+      "quantifiers": "先共同选取一个实常数 C 和一个门槛 N，再量化点数 n、设计及块大小 t。C 和 N 可以同时选定，均独立于后续量化的 n 和 t。",
+      "scope_and_credit": "Erdős 在第 VI 节第 2 项末段提出绝对常数上界。冻结稿把随点数的渐近要求写成统一门槛，未指定数值或最优常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于 N 时也受约束。n 为 0 或 1 时点对条件为空，n 为 2 时唯一一对点无法由真块覆盖。门槛允许从至少 3 开始。",
+      "clause": "eventual-design-existence",
+      "conclusion": "对每个达到门槛的点数，必须提供一族满足大小限制和点对唯一覆盖的块，且该族符合所有重数上界。",
+      "definitions": "Fin n 恰含 n 个点。任意 n 元点集经双射标成 Fin n，双射保持点对覆盖、块大小和每个大小的重数。",
+      "dependencies": "Lean 的见证通过 IsProperDesign 调用两项定义。自然数点集的重新标号独立于平面几何、有限域或区组存在性定理。",
+      "hypotheses": "关于 n 的唯一限制是达到门槛。见证须满足真成对平衡设计定义，可由任意有限点集上的抽象组合设计给出。",
+      "nonvacuity": "当 n 至少为 3 时，全体二元子集给出一个真设计，说明设计类有对象。但其二元块重数为二项式系数，仍须解决控制重数的原问。",
+      "quantifiers": "所有满足 N ≤ n 的自然数 n 各有一个设计。设计可随 n 变化，同一个 n 的设计须同时满足每个块大小的约束。",
+      "scope_and_credit": "Erdős 的末段重新提出抽象成对平衡设计的存在问题。书目中的 Bloom 索引按请求所列定位明确了所有充分大点数的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空块和单点块被下端排除。二元块在 n 至少为 3 时允许。大小为 n 的块因严格上端被排除。",
+      "clause": "proper-block-sizes",
+      "conclusion": "被计入的块均为 n 点集的真子集，且每块至少含两点。这一检查和唯一覆盖一起成为所选设计的条件。",
+      "definitions": "块为 Fin n 的有限子集。基数下端含 2，上端严格小于 n，分别将有资格覆盖一对点的最小块和全集界线写入定义。",
+      "dependencies": "块的表示和大小条件直接依赖 Fin n 与 Finset 的基数。请求列出的 Erdős 与 Larson 论文第 129 页作为后续定义出处。",
+      "hypotheses": "冻结中英稿明确写真块。原刊在同段使用任何该类设计的块总数至少为 n，这与排除单个全集块的非平凡口径相符。",
+      "nonvacuity": "若只取一个全集块，任何不同点对恰好出现一次，并且对充分大的点数可轻易满足平方根重数上界。真块条件排除该情形。",
+      "quantifiers": "对所选族中每一个块检查两侧大小限制。外层量词仍要求一个设计见证，无须每个真设计都满足重数上界。",
+      "scope_and_credit": "题意归于 1981 年 Erdős 所提猜想。请求把 1982 年 Erdős 与 Larson 的论文列为真块和点对定义的辅助引文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 与 y 相同的情形被前提排除。每块至少含两点，故重复记录同一块会重复覆盖其任一对点。用集合表示有效块族保留重数。",
+      "clause": "unique-pair-coverage",
+      "conclusion": "每一对不同的点都被覆盖，并且任意两块不能共同覆盖同一对。冻结稿的恰好一个和 Lean 的唯一存在对应。",
+      "definitions": "Lean 的唯一存在覆盖满足属于块族、包含 x、包含 y 三项的块。块的内部成员和外部块族成员均为有限集合成员关系。",
+      "dependencies": "直接依赖 IsProperDesign 中的唯一存在和两个层次的 Finset 成员关系。块总数的下界是背景，未被设为覆盖公理。",
+      "hypotheses": "只对不同点要求覆盖。两点都来自同一个 Fin n，且只有已选块族的成员可以成为覆盖见证。",
+      "nonvacuity": "只要 n 至少为 2 就有不同点对，空块族不能通过覆盖检查。n 至少为 3 时，全体二元子集满足唯一覆盖。",
+      "quantifiers": "对任意两个不同的点 x、y，恰存在一个已选块同时包含二者。有序遍历重复检查两种方向，所得约束与无序点对相同。",
+      "scope_and_credit": "该条形式化 Erdős 末段所用的成对平衡性质。原刊项 2 前文的点对计数恒等式也印证每个点对正好计数一次。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 t 是 0、1 或至少为 n 时，筛选为空。负整数也不可能等于原刊中任何块的大小，对正点数而言这样的扩展约束自动成立。",
+      "clause": "exact-size-count",
+      "conclusion": "每种大小各自产生一个重数，并且每个重数都受下一条严格上界约束。对非空且只有有限个实际大小的设计，等价于约束最大重数。",
+      "definitions": "以 block.card = t 筛选原块族，再取筛选结果基数并强制转换为实数。计算的是恰为这一大小的块的个数。",
+      "dependencies": "依赖 Finset.filter、Finset.card 以及自然数到实数的强制转换。实数转换保留计数值，用于与平方根比较。",
+      "hypotheses": "冻结稿把 t 的整数域限制为非负，Lean 直接采用自然数。原刊的 t 是块的基数，因此自然数域涵盖所有可能大小。",
+      "nonvacuity": "有效设计在 n 至少为 3 时必须包含块，至少一个大小类的计数为正。零计数只涉及不存在的大小类。",
+      "quantifiers": "先为固定的 n 选一个块族，再遍历所有自然数 t。遍历过程中所用点集、所选块族和常数均固定。",
+      "scope_and_credit": "该计数对应 Erdős 所写大小恰为 t 的指标 i 的个数。前段的 F(n) 和 f(n) 计数可实现大小序列，是同项内的其他问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "左侧等于右侧时该见证未达到严格上界。对充分大点数，统一的非严格平方根界若成立，可固定放大常数得到严格界。",
+      "clause": "strict-square-root-upper-bound",
+      "conclusion": "原刊 less than、英文 strictly less than、中文严格小于和 Lean 的小于号方向一致。问题可表为最小化最大重数所得量的平方根阶上界。",
+      "definitions": "Lean 中左侧为单个大小类的实数重数，右侧为 C 乘 n 的实平方根。原刊的 n 的二分之一次方与两条冻结题面的平方根相同。",
+      "dependencies": "形式化只用实数比较和 Real.sqrt。de Bruijn–Erdős 总块数下界用于支持平方根量级的最优性，且只出现在来源背景中。",
+      "hypotheses": "所测重数来自真成对平衡设计。对任何有效的大点数，n 为正且 C 为正，右端也为正。",
+      "nonvacuity": "原刊引用的总块数下界与点对计数结合，迫使某个大小类的重数至少达到平方根量级。简单使用所有二元块则使最大重数达到二次量级。",
+      "quantifiers": "同一绝对正实数 C 对所有足够大的 n 有效。选定 n 对应的设计后，每个 t 均使用该 C 和同一个 n 的平方根。",
+      "scope_and_credit": "Erdős 提出的方向是存在一个统一上界的设计，下界说明阶的尖锐性。请求对 Zribi 的归功限于带前提的构造以及该笔记日期的开放状态。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2868304d448abd918081e6293f50c0fd596a284d8cd05a51b32dc3bc99e706cd",
+  "repository": "lean4human/L4H-20261215-094107-3F14-ErdosUniformBlockSizeMultiplicity",
+  "reviewer_operation": "site-review-huApiugfn9FpemHMA6JEgbliaoZt2TdDP0IjL3iZ7UI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "所给页图和档案 PDF 第 12 页均将这句置于第 VI 节第 2 项末段，并在下界说明后转入组合几何。前面的平面点集段落独立给出式（2）及其条件极限，随后另起的重数猜想恢复抽象成对平衡设计。取真设计与原刊援引的总块数至少为点数相符。每对点恰出现一次，故各块内部点对数之和等于全体点对数。大小超过点数平方根两倍的块各含超过点数那么多对，于是这类块不到点数的一半。总块数至少为点数，其余超过点数一半的块分布在至多两倍点数平方根个大小类中，因此至少一个大小类的重数超过点数平方根的四分之一。这个普适下界与所求存在性上界的方向不同，常数也无需取同一数值。原始猜想归于 Paul Erdős，年份 1981，主引文角色为 original-conjecture。请求所列 Erdős 与 Larson、de Bruijn 与 Erdős、Bloom 索引及固定提交的 Formal Conjectures 分别用于定义、总块数下界、渐近量词和形式化对照。请求把 Zribi 笔记定为 2026 年 4 月 30 日的 open-as-of 引文，给出定理 2.6、第 9 节和猜想 2.2 的未决前提，属于有条件的研究进展。后续引文的定位和角色依据发布请求，来源评审的独立原件核对以所给 Erdős 原文为限。",
+  "source_digest": "dc6625faf02ebac28b962977147cb839907f2bc444ad1ac3b87a461503c19f99",
+  "target_id": "proposition"
+}

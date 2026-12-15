@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an absolute real constant $C>0$ and an integer $N$",
+      "id": "absolute-constant-and-threshold",
+      "lean_fragment": "∃ (C : ℝ) (N : ℕ), 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge N$ there exists a proper pairwise balanced design on $n$ points",
+      "id": "eventual-design-existence",
+      "lean_fragment": "∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        Erdos734Target.IsProperDesign blocks ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper pairwise balanced design on a point set $S$ with $n$ points is a family of subsets $A_i\\subseteq S$ with $2\\le |A_i|<n$.",
+      "id": "proper-block-sizes",
+      "lean_fragment": "def Erdos734Target.IsProperDesign {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each pair of distinct points of $S$ occurs together in exactly one block.",
+      "id": "unique-pair-coverage",
+      "lean_fragment": "∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $t\\ge 0$, the number of blocks of size exactly $t$",
+      "id": "exact-size-count",
+      "lean_fragment": "∀ t : ℕ, ((blocks.filter fun block => block.card = t).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is strictly less than $C\\sqrt n$",
+      "id": "strict-square-root-upper-bound",
+      "lean_fragment": "((blocks.filter fun block => block.card = t).card : ℝ) <\n            C * Real.sqrt (n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a59d9cda93244b2eb11e59d1e03191de32fae98b",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean proposition record the same existence conjecture. They make the common constant, the threshold, and the strict bound for each block size explicit.",
+      "credit": "Paul Erdős posed the conjecture in 1981 and explained the matching order of the lower bound using his theorem with Nicolaas de Bruijn. The publication record cites a later paper by Erdős and Jean Larson for the design convention and credits Malek Zribi with an April 2026 construction conditional on the existence of a flat shifted-correlation code.",
+      "motivation": "Pairwise balanced designs partition the pairs of a point set into blocks. This conjecture asks how evenly the blocks can be distributed among the possible sizes. A positive answer would make the largest size class have square-root order for every sufficiently large point count, matching the general lower bound up to a constant.",
+      "statement": "Are there an absolute real constant $C>0$ and an integer $N$ such that for every integer $n\\ge N$ there exists a proper pairwise balanced design on $n$ points in which, for every integer $t\\ge 0$, the number of blocks of size exactly $t$ is strictly less than $C\\sqrt n$?",
+      "title": "Erdős’s conjecture on block-size multiplicities in pairwise balanced designs"
+    },
+    "zh": {
+      "contribution": "双语题面和 Lean 命题记录同一个存在性猜想，明确写出统一常数、点数门槛，以及每一个块大小对应的严格重数上界。",
+      "credit": "保罗·埃尔德什于 1981 年提出猜想，并用他与尼古拉斯·德布鲁因的定理解释下界的量级。登记引文采用埃尔德什与琼·拉森随后合著的论文说明设计定义，并将 2026 年 4 月以平坦移位相关码存在为前提的构造归于马利克·兹里比。",
+      "motivation": "成对平衡设计用一族块恰好覆盖每一对不同的点。这个猜想问块能否足够均匀地分布在不同大小上。若答案为肯定，则对每个充分大的点数，最常见块大小的重数都能达到普适下界所给的平方根量级。",
+      "statement": "是否存在绝对实常数 $C>0$ 和整数 $N$，使得对每个整数 $n\\ge N$，都存在一个 $n$ 点的真成对平衡设计，并且对每个整数 $t\\ge 0$，大小恰为 $t$ 的块数严格小于 $C\\sqrt n$？",
+      "title": "埃尔德什关于成对平衡设计中块大小重数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-094107-3F14-ErdosUniformBlockSizeMultiplicity",
+  "review_scope": {
+    "boundary_cases": "n = 0 时严格上界为零，n = 2 时没有可覆盖其点对的真块。充分大点数的量词可以排除这些情形。t = 0、1 或 t ≥ n 时计数为零，正的平方根界自动满足。",
+    "correspondence": {
+      "conclusion": "对所选设计的每个非负整数大小，同一常数乘点数平方根严格大于该大小的实际重数。原刊同段的普适下界是阶的背景。目标的极值方向是把可实现的最大重数压低。",
+      "correspondence": "冻结稿两语的题名、题面、假设和来源逐字段与发布请求一致，Lean 请求字节与 Target.lean 一致。用所给 KaTeX 0.19.1 渲染两语题面和假设中的 24 处公式，并核对了正性、门槛、非负域、真子集符号及平方根。",
+      "definitions": "中英定义把块规定为点集的真子集，大小至少为 2，每个不同点对唯一覆盖。Lean 用 Fin n 标号、双层 Finset 表示块族，以块基数相等筛选每一大小类。",
+      "hypotheses": "量词顺序是存在正实常数和点数门槛，对任意达到门槛的点数存在一个真设计。点数和大小都可取自然数。原刊另一子问前的 “If (2) is correct” 用于平面点集的大小谱极限，本题由随后另起的直接提问给出。",
+      "reviewer": "site-review-huApiugfn9FpemHMA6JEgbliaoZt2TdDP0IjL3iZ7UI",
+      "scope": "本次核对第 2 项末段的独立猜想。该项前面另有大小序列的刻画、抽象设计谱的计数、平面设计谱的计数，以及以式（2）为条件的极限与常数问题。分类与原提问吻合，主形式为 conjecture，登记种类为 open-question，学科为 combinatorics，来源为 research-paper，Erdős Problems 734 为索引归集。",
+      "source_statement": "原刊第 VI 节第 2 项末段以 “Prove that there is a pairwise balanced block design” 开头，要求对每个 t，大小恰为 t 的块的个数严格小于点数平方根乘一个绝对常数。所给图像与档案 PDF 第 12 页的该句吻合，请求定位为 Combinatorica 印刷第 35 页。末段随即说明这个阶的下界。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，直接使用 Fin、Finset、唯一存在、实数转换及 Real.sqrt。官方 targetDigest 已对 Target.lean 的原始字节核对。原刊和材料中的引文角色按其所附定位检查，后续文献正文及链接状态超出本地材料范围。",
+    "domains": "在任意 n 点集和 Fin n 之间重标号不改变块大小与覆盖。冻结稿的非负整数 t 对应 Lean 的自然数。整数 N 可抬到至少 3，再用作自然数门槛。",
+    "nonvacuity": "n 至少为 3 时存在真设计，例如取所有二元块，但它的二元块重数为 n 选 2。全块设计因真块条件被排除。仅在某个特殊的无穷点数序列上构造设计也无法交付全称要求。",
+    "preparer": "site-publication-a59d9cda93244b2eb11e59d1e03191de32fae98b",
+    "reviewer": "site-review-huApiugfn9FpemHMA6JEgbliaoZt2TdDP0IjL3iZ7UI",
+    "source_sha256": "dc6625faf02ebac28b962977147cb839907f2bc444ad1ac3b87a461503c19f99",
+    "target_digest": "e0d40c5147344107d27f639bfed4af0e09e7ead3f3e92b87b4b8f13394250cb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section VI, item 2, final paragraph beginning “Prove that there is a pairwise balanced block design”, printed page 35, archive PDF page 12.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the conjecture and gave the order of the lower bound using the de Bruijn–Erdős theorem. Zribi gave a conditional construction in April 2026.",
+    "revision": "a59d9cda93244b2eb11e59d1e03191de32fae98b",
+    "sha256": "dc6625faf02ebac28b962977147cb839907f2bc444ad1ac3b87a461503c19f99"
+  },
+  "source_digest": "dc6625faf02ebac28b962977147cb839907f2bc444ad1ac3b87a461503c19f99",
+  "sources": {
+    "README.md": {
+      "sha256": "dc6625faf02ebac28b962977147cb839907f2bc444ad1ac3b87a461503c19f99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos734Target.IsProperDesign {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n) ∧\n    ∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block\n\ndef wishpool_target_prop : Prop :=\n  ∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        Erdos734Target.IsProperDesign blocks ∧\n          ∀ t : ℕ, ((blocks.filter fun block => block.card = t).card : ℝ) <\n            C * Real.sqrt (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "e0d40c5147344107d27f639bfed4af0e09e7ead3f3e92b87b4b8f13394250cb5"
+  },
+  "target_id": "proposition"
+}
